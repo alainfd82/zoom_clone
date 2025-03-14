@@ -3,7 +3,6 @@
 import { useCall, useCallStateHooks } from '@stream-io/video-react-sdk';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
-import { Phone } from 'lucide-react';
 
 const EndCallButton = () => {
   const call = useCall();

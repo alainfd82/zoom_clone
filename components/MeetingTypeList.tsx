@@ -15,12 +15,12 @@ const MeetingTypeList = () => {
   >();
   const { user } = useUser();
   const client = useStreamVideoClient();
-  const [values, setValues] = useState({
+  const [values] = useState({
     dateTime: new Date(),
     description: '',
     link: '',
   });
-  const [callDetails, setCallDetails] = useState<Call>();
+  const [, setCallDetails] = useState<Call>();
 
   const createMeetting = async () => {
     if (!client || !user) return;
