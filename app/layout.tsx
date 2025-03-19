@@ -5,6 +5,7 @@ import { ClerkProvider } from '@clerk/nextjs';
 import { Toaster } from 'sonner';
 import '@stream-io/video-react-sdk/dist/css/styles.css';
 import 'react-datepicker/dist/react-datepicker.css';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -62,6 +63,7 @@ export default function RootLayout({
         <body className={`${geistSans.variable} ${geistMono.variable} bg-dark-2 antialiased`}>
           {children}
           <Toaster />
+          <SpeedInsights />
         </body>
       </ClerkProvider>
     </html>
