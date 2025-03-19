@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 import { Textarea } from '@/components/ui/textarea';
 import ReactDatePicker from 'react-datepicker';
 import { Calendar, Plus, UserPlus, Video } from 'lucide-react';
+import { Input } from '@/components/ui/input';
 
 const MeetingTypeList = () => {
   const router = useRouter();
@@ -148,6 +149,20 @@ const MeetingTypeList = () => {
         buttonText="Start Meeting"
         handleClick={createMeetting}
       />
+      <MeetingModal
+        isOpen={meetingType === 'isJoiningMeeting'}
+        onClose={() => setMeetingType(undefined)}
+        title="Type the link here"
+        className="text-center"
+        buttonText="Join Meeting"
+        handleClick={() => router.push(values.link)}
+      >
+        <Input
+          placeholder="Meeting Link"
+          className="bg-dark-3 border-none focus-visible:ring-0 focus-visible:ring-offset-0"
+          onChange={(e) => setValues({ ...values, link: e.target.value })}
+        />
+      </MeetingModal>
     </section>
   );
 };
