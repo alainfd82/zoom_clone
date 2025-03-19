@@ -1,15 +1,21 @@
 import { cn } from '@/lib/utils';
-import Image from 'next/image';
+import { ReactNode } from 'react';
 
 interface ActionCardProps {
-  img: string;
+  icon: ReactNode;
   title: string;
   description: string;
   className: string;
   handleCick: () => void;
 }
 
-const MeetingActionCard = ({ img, title, description, className, handleCick }: ActionCardProps) => {
+const MeetingActionCard = ({
+  icon,
+  title,
+  description,
+  className,
+  handleCick,
+}: ActionCardProps) => {
   return (
     <div
       onClick={handleCick}
@@ -18,9 +24,7 @@ const MeetingActionCard = ({ img, title, description, className, handleCick }: A
         className,
       )}
     >
-      <div className="flex-center glassmorphism size-12 rounded-[10px]">
-        <Image src={img} alt="add meeting" width={27} height={27} />
-      </div>
+      <div className="flex-center glassmorphism size-12 rounded-[10px]">{icon}</div>
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-bold">{title}</h1>
         <p className="text-lg font-normal">{description}</p>

@@ -47,7 +47,7 @@ const MobileNav = () => {
                         'bg-blue-1': isActive,
                       })}
                     >
-                      <Image src={link.imageUrl} alt={link.label} width={20} height={20} />
+                      <link.icon width={20} height={20} />
                       <p className="font-semibold">{link.label}</p>
                     </Link>
                   </SheetClose>

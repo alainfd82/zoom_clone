@@ -7,6 +7,9 @@ import MeetingModal from './MeetingModal';
 import { useUser } from '@clerk/nextjs';
 import { Call, useStreamVideoClient } from '@stream-io/video-react-sdk';
 import { toast } from 'sonner';
+import { Textarea } from '@/components/ui/textarea';
+import ReactDatePicker from 'react-datepicker';
+import { Calendar, Plus, UserPlus, Video } from 'lucide-react';
 
 const MeetingTypeList = () => {
   const router = useRouter();
@@ -15,12 +18,12 @@ const MeetingTypeList = () => {
   >();
   const { user } = useUser();
   const client = useStreamVideoClient();
-  const [values] = useState({
+  const [values, setValues] = useState({
     dateTime: new Date(),
     description: '',
     link: '',
   });
-  const [, setCallDetails] = useState<Call>();
+  const [callDetails, setCallDetails] = useState<Call>();
 
   const createMeetting = async () => {
     if (!client || !user) return;
@@ -57,37 +60,86 @@ const MeetingTypeList = () => {
     }
   };
 
+  const meetingLink = `${process.env.NEXT_PUBLIC_BASE_URL}/meeting/${callDetails?.id}`;
+
   return (
     <section className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
       <MeetingActionCard
-        img="/icons/add-meeting.svg"
+        icon={<Plus />}
         title="New Meeting"
         description="Start an instant meeting"
         handleCick={() => setMeetingType('isInstantMeeting')}
         className="bg-orange-1"
       />
       <MeetingActionCard
-        img="/icons/schedule.svg"
+        icon={<Calendar />}
         title="Schedule Meeting"
         description="Plan your meeting"
         handleCick={() => setMeetingType('isScheduleMeeting')}
         className="bg-blue-1"
       />
       <MeetingActionCard
-        img="/icons/recordings.svg"
+        icon={<Video width={27} height={27} />}
         title="View Recordings"
         description="Check out your recordings"
         handleCick={() => router.push('/recordings')}
         className="bg-purple-1"
       />
       <MeetingActionCard
-        img="/icons/join-meeting.svg"
+        icon={<UserPlus width={27} height={27} />}
         title="Join Meeting"
         description="Via invitation link"
         handleCick={() => setMeetingType('isJoiningMeeting')}
         className="bg-yellow-1"
       />
 
+      {!callDetails ? (
+        <MeetingModal
+          isOpen={meetingType === 'isScheduleMeeting'}
+          onClose={() => setMeetingType(undefined)}
+          title="Create Meeting"
+          handleClick={createMeetting}
+        >
+          <div className="flex flex-col gap-2.5">
+            <label className="text-normal text-sky-2 text-base leading-[22px]">
+              Add a description
+            </label>
+            <Textarea
+              className="bg-dark-3 border-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              onChange={(e) => setValues({ ...values, description: e.target.value })}
+            />
+          </div>
+          <div className="flex flex-col gap-2.5">
+            <label className="text-normal text-sky-2 text-base leading-[22px]">
+              Select Date and Time
+            </label>
+            <ReactDatePicker
+              selected={values.dateTime}
+              showTimeSelect
+              timeFormat="HH:mm"
+              timeIntervals={15}
+              timeCaption="time"
+              dateFormat="MMMM d, yyyy h:mm aa"
+              className="bg-dark-3 w-full rounded p-2 focus:outline-none"
+              onChange={(date) => setValues({ ...values, dateTime: date || new Date() })}
+            />
+          </div>
+        </MeetingModal>
+      ) : (
+        <MeetingModal
+          isOpen={meetingType === 'isScheduleMeeting'}
+          onClose={() => setMeetingType(undefined)}
+          title="Meeting Creating"
+          className="text-center"
+          handleClick={() => {
+            navigator.clipboard.writeText(meetingLink);
+            toast.info('Meeting Created');
+          }}
+          image="/icons/checked.svg"
+          buttonIcon="/icons/copy.svg"
+          buttonText="Copy Meeting Link"
+        />
+      )}
       <MeetingModal
         isOpen={meetingType === 'isInstantMeeting'}
         onClose={() => setMeetingType(undefined)}

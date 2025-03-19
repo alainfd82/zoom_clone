@@ -22,13 +22,14 @@ import { DropdownMenuRadioItem } from '@radix-ui/react-dropdown-menu';
 import { Button } from '@/components/ui/button';
 import EndCallButton from '@/components/EndCallButton';
 import Loader from '@/components/Loader';
+import { useRouter } from 'next/navigation';
 
 type CallLayoutType = 'speaker-left' | 'speaker-right' | 'grid';
 
 const MeetingRoom = () => {
   const [layout, setLayout] = useState<CallLayoutType>('speaker-left');
   const [showParticipants, setShowParticipants] = useState(false);
-
+  const router = useRouter();
   const { useCallCallingState } = useCallStateHooks();
   const callingState = useCallCallingState();
 
@@ -55,7 +56,7 @@ const MeetingRoom = () => {
       </div>
 
       <div className="fixed bottom-2 flex w-full flex-wrap items-center justify-center gap-5">
-        <CallControls />
+        <CallControls onLeave={() => router.push('/')} />
         <DropdownMenu>
           <div className="flex items-center">
             <DropdownMenuTrigger className="cursor-pointer rounded-full bg-[#19232D] p-2 hover:bg-[#4C535B]">
